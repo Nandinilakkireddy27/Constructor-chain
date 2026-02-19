@@ -1,0 +1,45 @@
+package constructors;
+
+public class Employee {
+	private int empId;
+	private String empName;
+	private String dept;
+	private double salary;
+	private double hra;
+	private double da;
+	private double netsalary;
+	
+	 void calculateSalary() {
+	        hra = salary * 0.20;
+	        da = salary * 0.10;
+	        netsalary = salary + hra + da;
+	 }
+	    Employee() {
+	        this(0, "Unknown", "Not Assigned", 0);
+	    }
+	    Employee(int empId, String empName) {
+	        this(empId, empName, "General", 15000);
+	    }
+
+	    Employee(int empId, String empName, String department) {
+	        this(empId, empName, department, 25000);
+	    }
+
+	    Employee(int empId, String empName, String dept, double salary) {
+	        this.empId = empId;
+	        this.empName = empName;
+	        this.dept = dept;
+	        this.salary = salary;
+	        calculateSalary();
+	    }
+	    void displayEmployee() {
+	        System.out.println("--- Employee Details ---");
+	        System.out.println("ID: " + empId);
+	        System.out.println("Name: " + empName);
+	        System.out.println("Department: " + dept);
+	        System.out.println("Basic Salary: " + salary);
+	        System.out.println("HRA: " + hra);
+	        System.out.println("DA: " + da);
+	        System.out.println("Net Salary: " + netsalary);
+	    }
+}
